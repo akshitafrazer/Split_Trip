@@ -31,6 +31,9 @@ router.post('/', handle(async (req, res) => {
   const members = [...new Set((req.body.members || []).map((m) => String(m).trim()).filter(Boolean))];
   if (!name) return bad(res, 'Trip name is required');
   if (members.length < 2) return bad(res, 'Add at least 2 different people');
+  if (new Set(members.map((m) => m.toLowerCase())).size !== members.length) {
+    return bad(res, 'Member names must be unique');
+  }
   res.status(201).json(await Trip.create({ name, members }));
 }));
 
